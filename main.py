@@ -41,6 +41,8 @@ def verify(path: Path) -> None:
         raise SystemExit(
             f"self-check failed: length {len(lines[0])} outside 1-160 characters"
         )
+    if lines[0] != lines[0].strip() or not lines[0].strip():
+        raise SystemExit("self-check failed: line has leading/trailing whitespace")
 
 
 def main() -> None:
